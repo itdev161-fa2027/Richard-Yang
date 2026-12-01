@@ -161,7 +161,38 @@ app.get('/api/posts', async (req, res) => {
     res.status(500).send('Server error');
   }
 });
+// Search posts by title and body
+app.get('/api/posts/search', async (req, res) => {
+  try {
+    const { search } = req.query;
 
+    if (!search || !search.trim()) {
+      return res.status(400).json({
+        msg: 'Please enter a search term'
+      });
+    }
+
+    const escapedSearch = search.trim().replace(
+      /[.*+?^${}()|[\]\\]/g,
+      '\\$&'
+    );
+
+    const posts = await Post.find({
+      $or: [
+        { title: { $regex: escapedSearch, $options: 'i' } },
+        { body: { $regex: escapedSearch, $options: 'i' } }
+      ]
+    })
+      .populate('user', 'name')
+      .sort({ createDate: -1 });
+
+    res.json(posts);
+
+  } catch (error) {
+    console.error(error.message);
+    res.status(500).send('Server error');
+  }
+});
 
 /**
  * @route   GET api/posts/:id
@@ -288,7 +319,6 @@ app.delete('/api/posts/:id',auth, async (req, res) =>{
         rest.status(500).send('Server Error');
     }
 });
-
 
 
 app.listen(3000, () => console.log('Express server running on port 3000'));
