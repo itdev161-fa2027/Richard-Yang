@@ -64,6 +64,8 @@ export const getPosts = async () => {
     throw error;
   }
 };
+
+
 // Get single post by ID
 export const getPostById = async (id) => {
   try {
@@ -74,6 +76,20 @@ export const getPostById = async (id) => {
     throw error;
   }
 };
+// Search posts by title and body
+export const searchPost = async (searchTerm) => {
+  try {
+    const response = await api.get('/posts/search', {
+      params: { search: searchTerm }
+    });
+
+    return response.data;
+  } catch (error) {
+    console.error('Error searching posts:', error);
+    throw error;
+  }
+};
+
 
 export const createPost = async (title, body) => {
   try {
@@ -104,4 +120,5 @@ export const deletePost = async (id) => {
     throw error;
   }
 };
+
 
