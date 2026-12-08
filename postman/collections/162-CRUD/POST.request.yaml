@@ -1,5 +1,5 @@
 $kind: http-request
-url: " http://localhost:5112/products"
+url: http://localhost:5112/api/checkout/create-session
 method: POST
 headers:
   Content-Type: application/json
@@ -7,19 +7,17 @@ body:
   type: json
   content: "{\r
 
-    \  \"name\": \"Gaming Laptop\",\r
+    \  \"customerEmail\": \"john.doe@example.com\",\r
 
-    \  \"description\": \"High-performance laptop for gaming\",\r
+    \  \"items\": [\r
 
-    \  \"price\": 1299.99,\r
+    \    { \"productId\": 1, \"quantity\": 1 },\r
 
-    \  \"isOnSale\": true,\r
+    \    { \"productId\": 1, \"quantity\": 2 }\r
 
-    \  \"salePrice\": 999.99,\r
+    \  ]\r
 
-    \  \"currentStock\": 5,\r
-
-    \  \"imageUrl\": \"https://example.com/images/gaming-laptop.jpg\"\r
+    \r
 
     }"
 order: 4141497244443702
