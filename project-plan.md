@@ -65,6 +65,35 @@ What I will test:
 
 I am worried how efficient the implementations would be since I feel like I may add a lot more unnecessary things to them. Another concern is how to deal with posts that were created before the category function is added. One way I could try to fix this problem is simply removing them or find a way to put them as their own category, for example "Uncategorized". Another concern is using both the search and category functions at the same time. I find this quite difficult and it can cause another unexpected outcome.
 
+## Milestone 2: Progress
+
+Task status:
+
+1. Implement Search Function Backend - Complete
+2. Implement Search Function React Frontend - Complete
+3. Update and improve the CSS styling for the search function – In Progress
+4. Implement Categories function backend - In Progress
+5. Implement categories function react frontend - Not started
+6. Implement category search - Not Started
+
+What works now:
+- Search Function Currently works
+    - Clear button - clears the search bar
+    - Search button - initiate search function
+    - Filters post based on Titles and Body
+
+Changes to the plan: None
+
+Problems: 
+I tried implement the search functions from ITDEV-162. Some of the main challenges include connecting the frontend to the backend, handling database requests, and organizing the project structure.
+
+Remaining work: 
+1. Implement Categories function backend - In Progress
+2. Implement categories function react frontend - Not started
+3. Test the application and fix any remaining bugs.
+4. Prepare the project for deployment during the final project week.
+
+
 ## AI Usage
 
 Tools: ChatGPT
