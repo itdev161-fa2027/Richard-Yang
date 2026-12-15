@@ -2,7 +2,7 @@ import express from 'express';
 import connectDatabase from './config/db.js';
 import { check, validationResult } from 'express-validator'
 import User from './models/User.js';
-import Post from './models/Post.js';
+import Post,  { categories }  from './models/Post.js';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import dotenv from 'dotenv';
@@ -153,7 +153,26 @@ app.post('/api/auth', [
 
 app.get('/api/posts', async (req, res) => {
   try {
-    const posts = await Post.find().populate('user', 'name').sort({ createDate: -1 });
+
+     const { category } = req.query;
+
+        // if empty filter, return all posts
+        const filter = {};
+
+        if (category && category !== 'All') {
+            if (!categories.includes(category)) {
+                return res.status(400).json({
+                    msg: 'Invalid category'
+                });
+            }
+
+            filter.category = category;
+        }
+        
+        // If a category was selected, return only matching posts
+        const posts = await Post.find(filter)
+            .populate('user', 'name')
+            .sort({ createDate: -1 });
 
     res.json(posts);
   } catch (error) {
@@ -225,7 +244,10 @@ app.post('/api/posts',
     [
         auth,
         check('title', 'Title is Required').not().isEmpty(),
-        check('body', 'Body is Required').not().isEmpty()
+        check('body', 'Body is Required').not().isEmpty(),
+        check('category', 'Please select a valid category')
+        .trim()
+        .isIn(categories)
     ],
     async (req, res) => {
         const errors = validationResult(req);
@@ -233,11 +255,12 @@ app.post('/api/posts',
             return res.status(400).json({ errors: errors.array() });
         }
         try {
-            const { title, body } = req.body;
+            const { title, body , category} = req.body;
             const newPost = new Post({
                 user: req.user.id,
                 title,
                 body,
+                category
             });
 
             const post = await newPost.save();
@@ -260,7 +283,10 @@ app.put('/api/posts/:id/',
     [
         auth,
         check('title', 'Title is Required').not().isEmpty(),
-        check('body', 'Body is Required').not().isEmpty()
+        check('body', 'Body is Required').not().isEmpty(),
+        check('category', 'Please select a valid category')
+        .trim()
+        .isIn(categories)
     ],
     async (req, res) => {
         const errors = validationResult(req);
@@ -268,7 +294,7 @@ app.put('/api/posts/:id/',
             return res.status(400).json({ errors: errors.array() });
         }
         try {
-            const { title, body } = req.body;
+            const { title, body, category } = req.body;
             const post = await Post.findById(req.params.id);
 
             if (!post) {
@@ -277,9 +303,11 @@ app.put('/api/posts/:id/',
 
             post.title = title;
             post.body = body;
-
+            post.category = category;
+            
             await post.save();
             await post.populate('user', 'name');
+            
             res.json(post);
         } catch (error) {
             console.error(error.message);

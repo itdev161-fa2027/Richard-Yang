@@ -1,5 +1,13 @@
 import mongoose from "mongoose";
 
+//Categories for Posts
+export const categories = [
+    "Technology",
+    "Lifestyle",
+    "Education",
+    "Entertainment"
+];
+
 const PostSchema = new mongoose.Schema({
     user: {
         type: mongoose.Schema.Types.ObjectId,
@@ -19,7 +27,12 @@ const PostSchema = new mongoose.Schema({
         type: Date,
         default: Date.now,
     },
-
+    
+    category: {
+        type: String,
+        required: true,
+        enum: categories,
+    },
 });
 
 const Post = mongoose.model('Post', PostSchema);
