@@ -5,6 +5,8 @@ import { getPosts, searchPost } from "../services/api";
 import { AuthContext } from "../context/authContext";
 import "./Home.css";
 
+const categories = ["Technology", "Lifestyle", "Education", "Entertainment"];
+
 const Home = () => {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -12,6 +14,8 @@ const Home = () => {
   const { user } = useContext(AuthContext);
   const [searchInput, setSearchInput] = useState("");
   const [activeSearch, setActiveSearch] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("All"); //set "All" as default
+                          //Added category
 
   useEffect(() => {
     const fetchPosts = async () => {
@@ -20,9 +24,11 @@ const Home = () => {
         let data;
 
         if (activeSearch.trim()) {
-          data = await searchPost(activeSearch);
+          //search with both user's search and category
+          data = await searchPost(activeSearch, selectedCategory);
         } else {
-          data = await getPosts();
+          // search by category
+          data = await getPosts(selectedCategory);
         }
 
         setPosts(data);
@@ -38,7 +44,7 @@ const Home = () => {
     };
 
     fetchPosts();
-  }, [activeSearch]);
+  }, [activeSearch, selectedCategory]);
   const handleSearch = () => {
     const searchTerm = searchInput.trim();
 
@@ -58,6 +64,10 @@ const Home = () => {
   const handleClearSearch = () => {
     setSearchInput("");
     setActiveSearch("");
+  };
+
+  const handleCategoryChange = (e) => {
+    setSelectedCategory(e.target.value);
   };
 
   if (loading) {
@@ -97,7 +107,30 @@ const Home = () => {
         {searchInput && <button onClick={handleClearSearch}>Clear</button>}
       </div>
 
-      {posts.length === 0 ? (
+
+{/* Category Filter */}
+      <div className="category-filter">
+        <label htmlFor="category-filter">Filter by Category:</label>
+
+        <select
+          id="category-filter"
+          value={selectedCategory}
+          onChange={handleCategoryChange}
+          disabled={loading}
+        >
+          <option value="All">All Categories</option>
+
+          {categories.map((category) => (
+            <option key={category} value={category}>
+              {category}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {loading ? (
+        <div className="loading">Loading posts...</div>
+      ) : posts.length === 0 ? (
         <div className="no-posts">
           <p>
             {activeSearch

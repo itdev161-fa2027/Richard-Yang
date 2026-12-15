@@ -93,3 +93,15 @@
   color: #21a1c4;
   text-decoration: underline;
 }
+
+
+.post-detail-category {
+  display: inline-block;
+  margin: 10px 0 15px;
+  padding: 5px 12px;
+  background-color: #e8e8e8;
+  color: #333;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}

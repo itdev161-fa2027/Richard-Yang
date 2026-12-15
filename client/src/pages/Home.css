@@ -112,3 +112,31 @@
     transform: translateY(-1px);
 }
 
+
+/* Category filter container */
+.category-filter {
+  display: flex;
+  /* align-items: center; */
+  /* gap: 10px; */
+  margin: 0px 0 25px;
+}
+
+/* Category filter label */
+.category-filter label {
+  font-weight: 600;
+}
+
+/* Category dropdown */
+.category-filter select {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background-color: rgb(121, 132, 151);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.category-filter select:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
