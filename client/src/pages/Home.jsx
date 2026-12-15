@@ -15,6 +15,7 @@ const Home = () => {
   const [searchInput, setSearchInput] = useState("");
   const [activeSearch, setActiveSearch] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All"); //set "All" as default
+                          //Added category
 
   useEffect(() => {
     const fetchPosts = async () => {
@@ -23,8 +24,10 @@ const Home = () => {
         let data;
 
         if (activeSearch.trim()) {
+          //search with both user's search and category
           data = await searchPost(activeSearch, selectedCategory);
         } else {
+          // search by category
           data = await getPosts(selectedCategory);
         }
 
@@ -104,6 +107,8 @@ const Home = () => {
         {searchInput && <button onClick={handleClearSearch}>Clear</button>}
       </div>
 
+
+{/* Category Filter */}
       <div className="category-filter">
         <label htmlFor="category-filter">Filter by Category:</label>
 

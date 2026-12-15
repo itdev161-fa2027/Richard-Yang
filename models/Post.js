@@ -28,6 +28,7 @@ const PostSchema = new mongoose.Schema({
         default: Date.now,
     },
     
+    //Update - requires category
     category: {
         type: String,
         required: true,

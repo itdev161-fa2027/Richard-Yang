@@ -149,27 +149,29 @@ app.post('/api/auth', [
 /**
  * @route   GET api/posts
  * @desc    Get all posts
+ * Updated - Implemented Categories0
  */
 
 app.get('/api/posts', async (req, res) => {
   try {
-
+        // get selected category
      const { category } = req.query;
 
         // if empty filter, return all posts
         const filter = {};
 
         if (category && category !== 'All') {
+            // checks if category is valid
             if (!categories.includes(category)) {
                 return res.status(400).json({
                     msg: 'Invalid category'
                 });
             }
-
+            // filter by category
             filter.category = category;
         }
         
-        // If a category was selected, return only matching posts
+        // return posts associated with category
         const posts = await Post.find(filter)
             .populate('user', 'name')
             .sort({ createDate: -1 });
