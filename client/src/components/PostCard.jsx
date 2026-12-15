@@ -11,6 +11,10 @@ const PostCard = ({ post }) => {
     <div className="post-card">
       <Link to={`/posts/${post._id}`} className="post-card-link">
         <h2>{post.title}</h2>
+         <div className="post-category">
+          {post.category || 'Uncategorized'}
+        </div>
+
         <div className="post-meta">
           <span className="post-author">By {post.user?.name || 'Unknown'}</span>
           <span className="post-date">{formatDate(post.createDate)}</span>

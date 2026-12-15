@@ -50,3 +50,14 @@
 .post-card:hover .read-more {
   text-decoration: underline;
 }
+
+.post-category {
+  display: inline-block;
+  margin: 8px 0;
+  padding: 4px 10px;
+  background-color: #e8e8e8;
+  color: #333;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}

@@ -55,9 +55,10 @@ export const loginUser = async (email, password) => {
   }
 };
 // Get all posts
-export const getPosts = async () => {
+export const getPosts = async (category = 'All') => {
   try {
-    const response = await api.get('/posts');
+    const response = await api.get('/posts', {
+      params: { category },});
     return response.data;
   } catch (error) {
     console.error('Error fetching posts:', error);
@@ -77,10 +78,10 @@ export const getPostById = async (id) => {
   }
 };
 // Search posts by title and body
-export const searchPost = async (searchTerm) => {
+export const searchPost = async (searchTerm, category = 'All') => {
   try {
     const response = await api.get('/posts/search', {
-      params: { search: searchTerm }
+      params: { search: searchTerm , category,}
     });
 
     return response.data;
@@ -91,9 +92,9 @@ export const searchPost = async (searchTerm) => {
 };
 
 
-export const createPost = async (title, body) => {
+export const createPost = async (title, body, category) => {
   try {
-    const response = await api.post('/posts', { title, body });
+    const response = await api.post('/posts', { title, body, category });
     return response.data;
   } catch (error) {
     console.error('Error creating post:', error);
@@ -101,9 +102,9 @@ export const createPost = async (title, body) => {
   }
 };
 
-export const updatePost = async (id, title, body) => {
+export const updatePost = async (id, title, body, category) => {
   try {
-    const response = await api.put(`/posts/${id}`, { title, body });
+    const response = await api.put(`/posts/${id}`, { title, body, category });
     return response.data;
   } catch (error) {
     console.error('Error updating post:', error);
