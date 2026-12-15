@@ -93,6 +93,27 @@ Remaining work:
 3. Test the application and fix any remaining bugs.
 4. Prepare the project for deployment during the final project week.
 
+## Final: Test Results
+
+Search Functionality
+- Search posts by title & body content - Pass
+- Search results update when the Search button is clicked or Enter is pressed - Pass
+- Clear button resets the search and displays all posts again - Pass
+- A message appears when no matching posts are found - Pass
+- Category Filter display all posts assigned to selected category - Passed
+- Clear button resets the search and displays all posts again - Fail
+- Refreshing page to reset home page, after failed search, to display all posts again - Fail
+
+
+Post Categories
+- Users can select a category when creating & edit a post - Pass
+- Categories appear on post cards - Pass
+- Selecting "All" displays posts from every category - Pass
+- Older posts without a category display correctly as "Uncategorized" - Pass
+
+
+
+Known issues: [anything that still does not work, or "none"]
 
 ## AI Usage
 
